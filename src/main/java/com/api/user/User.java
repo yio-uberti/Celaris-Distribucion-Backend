@@ -82,4 +82,7 @@ public class User {
 	@Column(name = "encuesta_completada")
 	private Boolean encuestaCompletada = false;
 
+	@Column(name = "bienvenida_mostrada")
+	private Boolean bienvenidaMostrada;
+	
 }

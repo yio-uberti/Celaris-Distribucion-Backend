@@ -94,6 +94,16 @@ public class AuthController {
 	    return ResponseEntity.ok(response);
 	}
 
+//	Metodo GET para traer fecha de registro
+	@GetMapping("/bienvenida")
+	public ResponseEntity<Boolean> fechaRegistro(HttpServletRequest request){
+		
+		boolean esNuevoUsuario = authService.fechaHoyRegistro(request);
+		
+		return ResponseEntity.ok(esNuevoUsuario);
+	}
+	
+	
 //	recordar para que era este metodo
 	@GetMapping("/productos-sin-precio")
 	public ResponseEntity<Boolean> tieneProductosSinPrecio(HttpServletRequest request) {

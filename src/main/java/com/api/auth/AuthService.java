@@ -1,5 +1,6 @@
 package com.api.auth;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
@@ -255,5 +256,33 @@ public class AuthService {
 		Long tenantId = getTenantId(request);
 		long cantidadEmpleados = userRepository.countByTenantIdAndRol_NombreNot(tenantId, "OWNER");
 		return cantidadEmpleados < 3;
+	}
+
+	public Boolean fechaHoyRegistro(HttpServletRequest request) {
+
+	    String firebaseUid = (String) request.getAttribute("firebaseUid");
+
+	    Optional<User> usuario = userRepository.findByFirebaseUid(firebaseUid);
+
+	    if (usuario.isEmpty()) {
+	        return false;
+	    }
+
+	    User user = usuario.get();
+
+	    LocalDate fechaHoy = LocalDate.now();
+
+	    LocalDate fechaRegistro = user.getFechaRegistro().toLocalDate();
+
+	    if (fechaHoy.equals(fechaRegistro) && !user.getBienvenidaMostrada()) {
+
+	        user.setBienvenidaMostrada(true);
+
+	        userRepository.save(user);
+
+	        return true;
+	    }
+
+	    return false;
 	}
 }
